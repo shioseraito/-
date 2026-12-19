@@ -6,7 +6,8 @@ import { DRAFT_KINDS, HOUR_PHASES } from "@/lib/constants";
 import { DRAFT_NOTICE, generateDraft } from "@/lib/drafts";
 import { dateJa, dateTimeJa, num, yen } from "@/lib/format";
 import { RankBadge, SampleBadge, Section, StatusBadge } from "@/components/ui";
-import { ActualsForm, DeleteButton, DraftTabs, StatusControl } from "@/components/JobActions";
+import { ActualsForm, AiAnalysisBox, DeleteButton, DraftTabs, StatusControl } from "@/components/JobActions";
+import { aiStatus } from "@/lib/ai";
 
 export const dynamic = "force-dynamic";
 
@@ -130,6 +131,10 @@ export default async function JobDetail({ params }: { params: Promise<{ id: stri
           </div>
         </div>
         <p className="mt-3 text-xs text-muted">受注確率: {analysis.winProbability}</p>
+      </Section>
+
+      <Section title="外部AIによる分析（任意・外部送信／従量課金あり）">
+        <AiAnalysisBox id={id} result={(saved as Record<string, { content: string } | undefined>).ai_analysis?.content ?? null} availability={aiStatus(settings)} />
       </Section>
 
       <Section title="営業支援ドラフト">

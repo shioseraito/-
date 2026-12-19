@@ -13,6 +13,7 @@ const NAV = [
   { href: "/", label: "ダッシュボード" },
   { href: "/jobs", label: "案件" },
   { href: "/pipeline", label: "受注管理" },
+  { href: "/sources", label: "自動巡回" },
   { href: "/import", label: "取り込み" },
   { href: "/settings", label: "設定" },
 ];

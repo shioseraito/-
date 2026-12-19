@@ -10,3 +10,4 @@ data/logs/
 *.tsbuildinfo
 next-env.d.ts
 e2e-output/
+data/digests/

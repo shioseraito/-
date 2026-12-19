@@ -7,7 +7,7 @@ import { api } from "./api-client";
 
 export interface SettingsView {
   target_daily: number; hours_per_day: number; assumed_fee_rate: number; platform_fee_rates: Record<string, number>;
-  my_skills: string[]; apply_hours_correction: boolean; schedule_time: string; notify_channel: string;
+  my_skills: string[]; apply_hours_correction: boolean; ai_enabled: boolean; schedule_time: string; notify_channel: string;
   my_name: string; my_profile: string; my_achievements: string;
 }
 
@@ -29,7 +29,7 @@ export default function SettingsForm({ initial }: { initial: SettingsView }) {
     for (const [k, val] of Object.entries(v.rates)) if (val !== "") rates[k] = Number(val) / 100;
     const body = {
       target_daily: v.target_daily, hours_per_day: v.hours_per_day, assumed_fee_rate: Number(v.assumed_fee_rate) / 100,
-      platform_fee_rates: rates, my_skills: v.my_skills, apply_hours_correction: v.apply_hours_correction,
+      platform_fee_rates: rates, my_skills: v.my_skills, apply_hours_correction: v.apply_hours_correction, ai_enabled: v.ai_enabled,
       schedule_time: v.schedule_time, notify_channel: v.notify_channel, my_name: v.my_name, my_profile: v.my_profile, my_achievements: v.my_achievements,
     };
     const r = await api("/api/settings", "PUT", body);
@@ -74,18 +74,22 @@ export default function SettingsForm({ initial }: { initial: SettingsView }) {
       </section>
 
       <section className="card grid gap-4 p-4 md:grid-cols-3 md:p-5">
-        <h2 className="font-serif text-lg font-bold text-navy md:col-span-3">自動実行・通知（Phase 2 で有効化予定）</h2>
-        <Field label="毎日の自動実行時刻（日本時間）" hint="現在は保存のみ。自動巡回は未実装です">
+        <h2 className="font-serif text-lg font-bold text-navy md:col-span-3">自動実行・通知・AI</h2>
+        <Field label="毎日の自動実行時刻（日本時間）" hint="サーバー起動中に RADAR_SCHEDULER=1 で有効（README参照）">
           <input className="input" type="time" value={v.schedule_time} onChange={(e) => set("schedule_time", e.target.value)} />
         </Field>
         <Field label="通知方法（予定）">
           <select className="input" value={v.notify_channel} onChange={(e) => set("notify_channel", e.target.value)}>
-            <option value="none">なし</option><option value="email">メール</option><option value="line">LINE</option>
+            <option value="none">なし</option><option value="file">ファイル＋画面通知</option><option value="email" disabled>メール（未実装）</option><option value="line" disabled>LINE（未実装）</option>
           </select>
         </Field>
         <label className="flex items-end gap-2 pb-2 text-sm">
           <input type="checkbox" checked={v.apply_hours_correction} onChange={(e) => set("apply_hours_correction", e.target.checked)} />
           実績に基づく工数補正を評価に使う（実績3件以上で有効）
+        </label>
+        <label className="flex items-end gap-2 pb-2 text-sm md:col-span-3">
+          <input type="checkbox" checked={v.ai_enabled} onChange={(e) => set("ai_enabled", e.target.checked)} />
+          外部 AI API（Anthropic）の利用を許可する（案件情報を外部へ送信・従量課金。実行は案件ごとに確認ダイアログあり。APIキーは環境変数）
         </label>
       </section>
 

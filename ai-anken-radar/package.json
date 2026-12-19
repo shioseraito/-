@@ -13,7 +13,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "backup": "node scripts/backup.mjs",
-    "e2e": "node scripts/e2e.mjs"
+    "e2e": "node scripts/e2e.mjs",
+    "e2e:phase2": "node scripts/e2e-phase2.mjs"
   },
   "dependencies": {
     "next": "^16.5.3",

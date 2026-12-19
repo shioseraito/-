@@ -4,7 +4,7 @@ import { evaluate, effectiveDaily, totalHoursOf, resolveFee, type EvalJob, type 
 const S: Settings = {
   target_daily: 50000, hours_per_day: 8, assumed_fee_rate: 0.2,
   platform_fee_rates: { 自治体公募: 0 }, my_skills: ["TypeScript", "API"],
-  apply_hours_correction: false, schedule_time: "07:00", notify_channel: "none",
+  apply_hours_correction: false, ai_enabled: false, schedule_time: "07:00", notify_channel: "none",
   my_name: "", my_profile: "", my_achievements: "",
 };
 

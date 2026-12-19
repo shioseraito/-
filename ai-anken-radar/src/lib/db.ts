@@ -3,7 +3,7 @@ import { DatabaseSync } from "node:sqlite";
 import fs from "node:fs";
 import path from "node:path";
 
-const SCHEMA_VERSION = 1;
+const SCHEMA_VERSION = 2;
 
 const DDL = `
 CREATE TABLE IF NOT EXISTS jobs (
@@ -60,6 +60,34 @@ CREATE TABLE IF NOT EXISTS drafts (
   content TEXT NOT NULL,
   updated_at TEXT NOT NULL,
   PRIMARY KEY (job_id, kind)
+);
+
+CREATE TABLE IF NOT EXISTS sources (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  kind TEXT NOT NULL CHECK (kind IN ('rss','json')),
+  url TEXT NOT NULL,
+  site_label TEXT NOT NULL DEFAULT 'その他',
+  keywords TEXT NOT NULL DEFAULT '[]',
+  exclude_keywords TEXT NOT NULL DEFAULT '[]',
+  enabled INTEGER NOT NULL DEFAULT 1,
+  terms_confirmed INTEGER NOT NULL DEFAULT 0, -- 利用規約・取得許可を利用者が確認済み
+  last_run_at TEXT,
+  last_status TEXT,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS runs (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  at TEXT NOT NULL,
+  source_id INTEGER,
+  source_name TEXT NOT NULL,
+  fetched INTEGER NOT NULL DEFAULT 0,
+  added INTEGER NOT NULL DEFAULT 0,
+  duplicates INTEGER NOT NULL DEFAULT 0,
+  filtered INTEGER NOT NULL DEFAULT 0,
+  errors INTEGER NOT NULL DEFAULT 0,
+  message TEXT
 );
 
 CREATE TABLE IF NOT EXISTS settings (

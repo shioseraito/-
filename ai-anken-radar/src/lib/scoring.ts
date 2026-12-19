@@ -10,7 +10,9 @@ export interface Settings {
   my_skills: string[];
   apply_hours_correction: boolean; // 実績に基づく工数補正を評価に使う
   schedule_time: string;
-  notify_channel: "none" | "email" | "line";
+  notify_channel: "none" | "file" | "email" | "line";
+  ai_enabled: boolean; // 外部 AI API の利用を許可（既定 false）
+  last_daily_run?: string;
   my_name: string;
   my_profile: string;
   my_achievements: string;

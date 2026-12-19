@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { dashboard } from "@/lib/repo";
 import { dateJa, yen } from "@/lib/format";
+import { latestDigest } from "@/lib/daily";
 import { RankBadge, SampleBadge, Section, Stat } from "@/components/ui";
 
 export const dynamic = "force-dynamic";
@@ -8,6 +9,7 @@ export const dynamic = "force-dynamic";
 export default function Dashboard() {
   const d = dashboard();
   const noData = d.totalJobs === 0;
+  const digest = latestDigest();
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-2">
@@ -37,6 +39,12 @@ export default function Dashboard() {
         </div>
       )}
 
+      {digest && (
+        <div className="card p-4 text-sm">
+          <div className="mb-1 flex items-center justify-between"><b className="font-serif text-navy">最新の日次通知（{digest.name.replace(".md", "")}）</b><Link href="/sources" className="text-gold underline">詳細</Link></div>
+          <p className="text-muted">{digest.text.split("\n").find((l) => l.startsWith("- 巡回")) ?? ""}</p>
+        </div>
+      )}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat label="本日の新着案件" value={`${d.newToday}件`} sub={`登録 全${d.totalJobs}件`} />
         <Stat label="Sランク（対応中）" value={`${d.sCount}件`} accent />

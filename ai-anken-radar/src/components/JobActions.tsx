@@ -149,3 +149,28 @@ export function DraftTabs({ id, items }: { id: number; items: DraftItem[] }) {
     </div>
   );
 }
+
+export function AiAnalysisBox({ id, result, availability }: { id: number; result: string | null; availability: { available: boolean; reason: string } }) {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  return (
+    <div className="space-y-3">
+      {result ? <pre className="whitespace-pre-wrap rounded-lg bg-ivory p-3 text-sm">{result}</pre> : <p className="text-sm text-muted">未実行です。ルールベースの分析は上の「案件分析」に表示されています。</p>}
+      {!availability.available && <p className="text-xs text-muted">現在は利用できません: {availability.reason}（設定画面・環境変数で許可すると実行できます）</p>}
+      <button
+        className="btn btn-ghost"
+        disabled={busy || !availability.available}
+        onClick={async () => {
+          if (!window.confirm("【人間の承認】この案件の公開情報（案件名・依頼内容・報酬など）を外部の AI サービス（Anthropic）へ送信し、API 利用料が発生します。\n自社の実績・顧客情報は送信しません。実行しますか？")) return;
+          setBusy(true); setErr("");
+          const r = await api(`/api/jobs/${id}/ai`, "POST", { confirmed: true });
+          setBusy(false);
+          if (!r.ok) return setErr(r.data.error ?? "失敗しました");
+          router.refresh();
+        }}
+      >{busy ? "分析中…" : result ? "AI分析を再実行" : "AI分析を実行"}</button>
+      {err && <p role="alert" className="text-sm text-danger">{err}</p>}
+    </div>
+  );
+}

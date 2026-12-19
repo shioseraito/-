@@ -1,0 +1,12 @@
+node_modules/
+.next/
+data/*.db
+data/*.db-*
+data/backups/
+data/logs/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+e2e-output/

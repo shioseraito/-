@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #f6f3ec;
+  --color-paper: #fffdf9;
+  --color-ink: #12202f;
+  --color-ink-soft: #3b4a5c;
+  --color-muted: #6b7684;
+  --color-line: #e3ddd0;
+  --color-navy: #14283f;
+  --color-gold: #a8842f;
+  --color-gold-soft: #f1e6c8;
+  --color-ok: #2f6b4f;
+  --color-warn: #a35a14;
+  --color-danger: #9b2c2c;
+  --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", system-ui, sans-serif;
+  --font-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+}
+
+html { background: var(--color-ivory); color: var(--color-ink); }
+body { font-family: var(--font-sans); -webkit-text-size-adjust: 100%; }
+
+.card { background: var(--color-paper); border: 1px solid var(--color-line); border-radius: 14px; box-shadow: 0 1px 0 rgba(18,32,47,.03); }
+.label { font-size: 12px; color: var(--color-muted); letter-spacing: .04em; }
+.num { font-family: var(--font-serif); font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+.input { width: 100%; min-height: 40px; border: 1px solid var(--color-line); background: #fff; border-radius: 10px; padding: 8px 10px; font-size: 14px; }
+.input:focus { outline: 2px solid var(--color-gold); outline-offset: 0; border-color: var(--color-gold); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; border: 1px solid var(--color-navy); background: var(--color-navy); color: #fff; cursor: pointer; }
+.btn:hover { background: #0d1b2c; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-ghost { background: transparent; color: var(--color-navy); }
+.btn-ghost:hover { background: var(--color-gold-soft); }
+.btn-danger { border-color: var(--color-danger); background: #fff; color: var(--color-danger); }
+.btn-danger:hover { background: #fbeeee; }
+.btn-gold { background: var(--color-gold); border-color: var(--color-gold); }
+.btn-gold:hover { background: #8f6f24; }

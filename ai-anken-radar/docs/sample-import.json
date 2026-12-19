@@ -1,0 +1,16 @@
+[
+  {
+    "title": "【サンプル】架空の取り込み例：問い合わせ集計の自動化",
+    "client": "サンプル株式会社（架空）",
+    "source": "クラウドワークス",
+    "url": "https://example.com/sample/import-1",
+    "category": "業務自動化",
+    "deadline": "2027-03-31",
+    "reward": 120000,
+    "reward_verified": false,
+    "h_total": 16,
+    "fee_rate": 0.2,
+    "skills": ["Python", "スプレッドシート"],
+    "description": "架空のサンプルです。実在の案件ではありません。"
+  }
+]

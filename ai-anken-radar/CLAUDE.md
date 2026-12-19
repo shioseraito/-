@@ -1,0 +1,29 @@
+# CLAUDE.md — AI案件レーダー
+
+Claude Code 向けガイド。経営者1名＋ChatGPT＋Claude Code で日当5万円→年商1億円を目指す、自社専用の案件検索・採算評価・受注管理システム。
+
+## 構成（Next.js 16 / TypeScript / Tailwind 4 / node:sqlite）
+- `src/lib/scoring.ts` — 100点評価・実質日当・S/A/B/C 判定（純粋関数。ここが中核）
+- `src/lib/schema.ts` — 入力検証（zod）・日本語キー対応・金額表記ゆれ
+- `src/lib/repo.ts` — DB アクセス・取り込み・ダッシュボード集計・承認チェック
+- `src/lib/analysis.ts` / `drafts.ts` — ルールベース分析・営業ドラフト（外部 AI 未接続）
+- `src/lib/samples.ts` — 架空サンプル（`is_sample`）
+- `src/proxy.ts` — Basic 認証（任意）・同一オリジン検査
+- `src/app/**` 画面と API、`tests/` Vitest、`scripts/e2e.mjs` Playwright E2E
+- DB: `data/radar.db`（Git 管理外）。Node ≥22.13 の `node:sqlite`（実験的警告が出る）
+
+## コマンド
+`npm run dev` / `npm run build && npm start` / `npm test` / `npm run typecheck` / `npm run e2e`（要 build）/ `npm run backup`
+
+## 厳守ルール（事業要件）
+- 確認できない項目は **null=不明**。架空の案件・数値を作らない。サンプルは必ず `is_sample` で明示。
+- 報酬不明・作業時間不明は **未評価**。推定・仮定値を含む評価は「暫定」と表示。
+- 応募・メール送信・契約・正式見積書の提出は**人間の承認必須**。`setStatus` は承認なしの「応募済み」「受注」を拒否。自動送信機能を作らない。
+- 実績の捏造禁止（提案文は設定の実績が空なら【要入力】）。
+- 規約違反のスクレイピング・アクセス制限回避は禁止。公式 API/RSS/許可された公開情報を優先。
+- 有料 API・クラウドの契約/課金、外部送信、本番公開は事前にユーザーへ確認。認証情報は環境変数（`.env` は Git 管理外）。
+- ランク基準を変えるときは `scoring.ts`・`tests/scoring.test.ts`・ダッシュボードの説明文を同時に更新。
+- UI テキスト・コメントは日本語。変更後は `npm test` と `npm run e2e` を実行。
+
+## 開発状況
+Phase 1 完了（README 参照）。Phase 2 以降は未着手。

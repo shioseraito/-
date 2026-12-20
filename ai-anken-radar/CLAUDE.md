@@ -8,6 +8,7 @@ Claude Code 向けガイド。経営者1名＋ChatGPT＋Claude Code で日当5�
 - `src/lib/repo.ts` — DB アクセス・取り込み・ダッシュボード集計・承認チェック
 - `src/lib/analysis.ts` / `drafts.ts` — ルールベース分析・営業ドラフト（外部 AI 未接続）
 - `src/lib/sources/` — `fetcher.ts`（SSRF対策つき取得）/ `feed.ts`（RSS・Atom解析）/ `runner.ts`（情報源CRUD・巡回・キーワード・募集終了更新）
+- `src/lib/csv.ts` — CSV 解析・列の自動推測（取り込み画面 `CsvImportPanel`、API 仕様に非依存）
 - `src/lib/daily.ts` — 日次処理・ダイジェスト、`src/instrumentation.ts` — スケジューラー（RADAR_SCHEDULER=1）
 - `src/lib/ai.ts` — 外部AI。設定許可＋APIキー＋画面確認が揃わない限り送信しない
 - `src/lib/samples.ts` — 架空サンプル（`is_sample`）
@@ -31,4 +32,4 @@ Claude Code 向けガイド。経営者1名＋ChatGPT＋Claude Code で日当5�
 - UI テキスト・コメントは日本語。変更後は `npm test` と `npm run e2e` を実行。
 
 ## 開発状況
-Phase 1 完了、Phase 2（汎用フィード巡回・日次処理・通知・AI ゲート）完了。個別サイト専用コネクタ・メール/LINE は未着手（README 参照）。
+Phase 1 完了、Phase 2（汎用フィード巡回・日次処理・通知・AI ゲート）完了。CSV取り込み（手動DL→列割当）済み。個別サイト専用コネクタ（政府調達API等）・メール/LINE は未着手。政府調達: API仕様ページはメンテナンス中で未確認／調達ポータルの検索は画面操作型（自動取得しない）／落札実績オープンデータ(CSV)は公式提供だがDLは画面操作（手動DL→CSV取り込み）（README 参照）。

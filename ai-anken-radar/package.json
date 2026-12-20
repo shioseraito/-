@@ -14,6 +14,7 @@
     "typecheck": "tsc --noEmit",
     "backup": "node scripts/backup.mjs",
     "e2e": "node scripts/e2e.mjs",
+    "e2e:csv": "node scripts/e2e-csv.mjs",
     "e2e:phase2": "node scripts/e2e-phase2.mjs"
   },
   "dependencies": {
